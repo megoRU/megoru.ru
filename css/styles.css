@@ -407,6 +407,10 @@ svg {
     color: var(--on-accent) !important;
 }
 
+.topnav__contact svg {
+    flex: none;
+}
+
 .topnav__separator {
     width: 1px;
     height: 20px;
@@ -966,7 +970,11 @@ html[data-theme="auto"] .theme-icon--auto {
 }
 
 .stars-badge {
-    gap: 5px;
+    justify-content: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 5px 9px;
+    font-size: 13px;
     border-color: color-mix(in srgb, var(--star) 28%, transparent);
     background: var(--star-soft);
     color: var(--star);
@@ -974,18 +982,18 @@ html[data-theme="auto"] .theme-icon--auto {
 
 .stars-badge svg {
     display: block;
-    width: 12px;
-    height: 12px;
-    flex: 0 0 12px;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
     align-self: center;
     fill: currentColor;
 }
 
-/* Счётчик звёзд приходит из API, поэтому место под него резервируем заранее:
-   «—» и «123» не должны сдвигать флекс-контейнер. */
+/* Резервируем место для счётчика, сохраняя центрирование цифр. */
 .stars-count {
     min-width: 1.8em;
-    text-align: right;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Sidebar ---------- */
@@ -1075,12 +1083,17 @@ html[data-theme="auto"] .theme-icon--auto {
 .contact-icon {
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background: var(--surface-2);
     color: var(--text-secondary);
+}
+
+.contact-icon svg {
+    width: 26px;
+    height: 26px;
 }
 
 .contact-row:hover .contact-icon {
