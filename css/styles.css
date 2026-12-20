@@ -973,8 +973,7 @@ html[data-theme="auto"] .theme-icon--auto {
 }
 
 .project-card:hover .project-link-label,
-.project-card:focus-visible .project-link-label,
-.project-link-label--visible {
+.project-card:focus-visible .project-link-label {
     opacity: 1;
     transform: translateX(0);
 }
@@ -1230,7 +1229,7 @@ html[data-theme="auto"] .theme-icon--auto {
         transform: none;
     }
 
-    .project-card:hover .project-link-label:not(.project-link-label--visible) {
+    .project-card:hover .project-link-label {
         opacity: 0;
         transform: translateX(-4px);
     }
