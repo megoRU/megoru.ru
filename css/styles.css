@@ -807,6 +807,15 @@ html[data-theme="auto"] .theme-icon--auto {
     object-fit: cover;
 }
 
+.project-media--blyam {
+    background: radial-gradient(ellipse at center, #303968, #111526 74%);
+}
+
+.project-media--blyam img {
+    object-fit: contain;
+    padding: 14px;
+}
+
 .project-number,
 .status-badge {
     position: absolute;
@@ -964,7 +973,8 @@ html[data-theme="auto"] .theme-icon--auto {
 }
 
 .project-card:hover .project-link-label,
-.project-card:focus-visible .project-link-label {
+.project-card:focus-visible .project-link-label,
+.project-link-label--visible {
     opacity: 1;
     transform: translateX(0);
 }
@@ -1220,7 +1230,7 @@ html[data-theme="auto"] .theme-icon--auto {
         transform: none;
     }
 
-    .project-card:hover .project-link-label {
+    .project-card:hover .project-link-label:not(.project-link-label--visible) {
         opacity: 0;
         transform: translateX(-4px);
     }
