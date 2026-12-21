@@ -128,7 +128,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const starsBadges = Array.from(document.querySelectorAll('[data-github-stars]'));
         if (!starsBadges.length) return;
 
-        const fallbackStars = 15;
         const renderStars = (starsCount) => {
             starsBadges.forEach((badge) => {
                 badge.querySelector('.stars-count').textContent = String(starsCount);
@@ -137,24 +136,23 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         try {
-            const response = await fetch('https://api.github.com/repos/megoRU/YetAnotherSSHClient', {
-                headers: { Accept: 'application/vnd.github+json' }
-            });
+            const response = await fetch('/yassh-github.json');
 
             if (!response.ok) {
-                throw new Error(`GitHub API returned ${response.status}`);
+                throw new Error(`GitHub cache returned ${response.status}`);
             }
 
             const repository = await response.json();
             if (!repository || typeof repository.stargazers_count !== 'number') {
-                throw new Error('Unexpected GitHub API response');
+                throw new Error('Unexpected GitHub cache response');
             }
 
             renderStars(repository.stargazers_count);
         } catch (error) {
-            renderStars(fallbackStars);
+            console.warn('Could not update GitHub stars', error);
         }
     }
 
     fetchGitHubStars();
+    setInterval(fetchGitHubStars, 300_000);
 });
