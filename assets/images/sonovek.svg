@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="background" x2="1" y2=".3">
+      <stop stop-color="#40272f"/>
+      <stop offset="1" stop-color="#241e28"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" x="8" patternUnits="userSpaceOnUse">
+      <rect x="11" y="11" width="2.5" height="2.5" rx=".8" fill="#ffc4b4" opacity=".16"/>
+    </pattern>
+    <linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="12" x2="628">
+      <stop stop-color="#ff806d" stop-opacity="0"/>
+      <stop offset=".29" stop-color="#ff806d"/>
+      <stop offset=".71" stop-color="#ff806d"/>
+      <stop offset="1" stop-color="#ff806d" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="coral" x2="1" y2="1">
+      <stop stop-color="#ff9982"/>
+      <stop offset="1" stop-color="#ff6668"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#background)"/>
+  <rect width="640" height="360" fill="url(#grid)"/>
+  <path transform="translate(0 180)" fill="none" stroke="url(#wave)" stroke-width="5" stroke-linecap="round"
+        d="M16 -1V1 M24 -2V2 M32 -4V4 M40 -5V5 M48 -4V4 M56 -7V7 M64 -10V10
+           M72 -18V18 M80 -22V22 M88 -14V14 M96 -27V27 M104 -34V34 M112 -31V31
+           M120 -15V15 M128 -24V24 M136 -29V29 M144 -18V18 M152 -40V40 M160 -45V45
+           M168 -27V27 M176 -36V36 M184 -20V20 M192 -12V12 M200 -6V6 M208 -15V15
+           M216 -28V28 M224 -39V39 M232 -56V56 M240 -41V41
+           M400 -51V51 M408 -62V62 M416 -47V47 M424 -24V24 M432 -31V31 M440 -17V17
+           M448 -10V10 M456 -18V18 M464 -26V26 M472 -14V14 M480 -29V29 M488 -34V34
+           M496 -21V21 M504 -26V26 M512 -38V38 M520 -30V30 M528 -17V17 M536 -25V25
+           M544 -16V16 M552 -21V21 M560 -12V12 M568 -7V7 M576 -12V12 M584 -9V9
+           M592 -6V6 M600 -5V5 M608 -3V3 M616 -2V2 M624 -1V1"/>
+  <g transform="translate(256 116) scale(4)">
+    <rect width="32" height="32" rx="10" fill="url(#coral)"/>
+    <path d="M6.8 13.8v4.4 M11.4 9.8v12.4 M16 6.8v18.4 M20.6 11.3v9.4 M25.2 14.3v3.4"
+          fill="none" stroke="#301b22" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+</svg>
