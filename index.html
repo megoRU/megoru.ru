@@ -29,7 +29,7 @@
     <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/jetbrains-mono-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/styles.css?v=20261220-2">
+    <link rel="stylesheet" href="css/styles.css?v=20261230-1">
 </head>
 
 <body>
@@ -51,7 +51,7 @@
 
         <nav class="topnav" aria-label="Основная навигация">
             <a href="#projects" data-section-link="projects" aria-label="Проекты">
-                <svg class="nav-projects-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                <svg class="nav-section-icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
                      stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                     <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
                     <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
@@ -60,7 +60,13 @@
                 </svg>
                 <span>Проекты</span>
             </a>
-            <a href="#support" data-section-link="support">Поддержать</a>
+            <a href="#support" data-section-link="support" aria-label="Поддержать">
+                <svg class="nav-section-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 21s-8-4.35-8-10.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3.6C20 16.65 12 21 12 21Z"/>
+                </svg>
+                <span>Поддержать</span>
+            </a>
             <span class="topnav__separator" aria-hidden="true"></span>
             <a class="topnav__contact" href="https://t.me/mego_RU" target="_blank" rel="noopener noreferrer"
                aria-label="Написать mego в Telegram">
@@ -95,7 +101,7 @@
             <div class="hero-copy">
                 <h1 id="hero-title">Backend, боты<br>и <em>приложения</em></h1>
                 <p class="hero-lead">
-                    Разрабатываю только интересные и крутые проекты
+                    Создаю приложения, сервисы и инструменты для разработчиков.
                 </p>
                 <div class="hero-actions">
                     <a class="button button--primary" href="#projects">
@@ -152,7 +158,7 @@
         <div class="layout__main">
             <section class="section projects-section" id="projects" aria-label="Проекты">
                 <div class="section-heading">
-                    <span class="section-kicker">01 / Проекты</span>
+                    <h2 class="section-kicker">Проекты</h2>
                 </div>
 
                 <div class="projects-grid">
@@ -160,7 +166,6 @@
                        target="_blank" rel="noopener noreferrer">
                         <div class="project-media project-media--blyam">
                             <img src="assets/images/blyam.webp" alt="" width="512" height="512" decoding="async">
-                            <span class="project-number">01</span>
                         </div>
                         <div class="project-body">
                             <div class="project-title-row">
@@ -184,7 +189,6 @@
                        target="_blank" rel="noopener noreferrer">
                         <div class="project-media">
                             <img src="assets/images/sonovek.svg" alt="" width="640" height="360" loading="lazy" decoding="async">
-                            <span class="project-number">02</span>
                         </div>
                         <div class="project-body">
                             <div class="project-title-row">
@@ -207,8 +211,7 @@
                     <a class="project-card" href="https://github.com/megoRU/MicGainControl"
                        target="_blank" rel="noopener noreferrer">
                         <div class="project-media">
-                            <img src="assets/images/micGainControl.png" alt="MicGainControl" loading="lazy" decoding="async">
-                            <span class="project-number">03</span>
+                            <img src="assets/images/micGainControl.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
                             <span class="status-badge status-badge--active">LTS</span>
                         </div>
                         <div class="project-body">
@@ -232,8 +235,7 @@
                     <a class="project-card" href="https://yassh.ru"
                        target="_blank" rel="noopener noreferrer">
                         <div class="project-media">
-                            <img src="assets/images/YetAnotherSSHClient.png" alt="YetAnotherSSHClient" loading="lazy" decoding="async">
-                            <span class="project-number">04</span>
+                            <img src="assets/images/YetAnotherSSHClient.png" alt="" loading="lazy" decoding="async">
                             <span class="status-badge status-badge--active">LTS</span>
                         </div>
                         <div class="project-body">
@@ -262,9 +264,7 @@
                     <a class="project-card" href="https://rconf.ru"
                        target="_blank" rel="noopener noreferrer">
                         <div class="project-media">
-                            <img src="assets/images/rconf.png" alt="RConf" loading="lazy" decoding="async">
-                            <span class="project-number">05</span>
-                            <span class="status-badge status-badge--muted">Без статуса</span>
+                            <img src="assets/images/rconf.png" alt="" loading="lazy" decoding="async">
                         </div>
                         <div class="project-body">
                             <div class="project-title-row">
@@ -287,8 +287,7 @@
                     <a class="project-card" href="https://discord.com/oauth2/authorize?client_id=808277484524011531"
                        target="_blank" rel="noopener noreferrer">
                         <div class="project-media">
-                            <img src="assets/images/giveaway.png" alt="Giveaway" loading="lazy" decoding="async">
-                            <span class="project-number">06</span>
+                            <img src="assets/images/giveaway.png" alt="" loading="lazy" decoding="async">
                             <span class="status-badge status-badge--active">LTS</span>
                         </div>
                         <div class="project-body">
@@ -312,8 +311,7 @@
                     <a class="project-card" href="https://discord.com/oauth2/authorize?client_id=845974873682608129"
                        target="_blank" rel="noopener noreferrer">
                         <div class="project-media">
-                            <img src="assets/images/hangman.png" alt="Hangman" loading="lazy" decoding="async">
-                            <span class="project-number">07</span>
+                            <img src="assets/images/hangman.png" alt="" loading="lazy" decoding="async">
                             <span class="status-badge status-badge--active">LTS</span>
                         </div>
                         <div class="project-body">
@@ -337,8 +335,7 @@
                     <a class="project-card" href="https://discord.com/oauth2/authorize?client_id=1039911109911658557"
                        target="_blank" rel="noopener noreferrer">
                         <div class="project-media">
-                            <img src="assets/images/noticeMe.png" alt="NoticeMe" loading="lazy" decoding="async">
-                            <span class="project-number">08</span>
+                            <img src="assets/images/noticeMe.png" alt="" loading="lazy" decoding="async">
                             <span class="status-badge status-badge--active">LTS</span>
                         </div>
                         <div class="project-body">
@@ -365,7 +362,7 @@
         <aside class="layout__side" aria-label="Дополнительная информация">
             <section class="side-section" id="support" aria-label="Поддержка">
                 <div class="side-heading">
-                    <span class="section-kicker">02 / Поддержка</span>
+                    <h2 class="section-kicker">Поддержка</h2>
                 </div>
 
                 <div class="support-card">
@@ -389,7 +386,7 @@
 
             <section class="side-section" id="contacts" aria-label="Контакты">
                 <div class="side-heading">
-                    <span class="section-kicker">03 / Контакты</span>
+                    <h2 class="section-kicker">Контакты</h2>
                 </div>
 
                 <div class="contact-list">
@@ -430,6 +427,6 @@
     </div>
 </footer>
 
-<script src="js/main.js?v=github-cache-1" defer></script>
+<script src="js/main.js?v=20261230-1" defer></script>
 </body>
 </html>

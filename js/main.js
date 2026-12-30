@@ -82,33 +82,45 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('scroll', updateTopbar, { passive: true });
     }
 
-    const trackedSections = Array.from(document.querySelectorAll('#projects, #support, #contacts'));
+    const projects = document.getElementById('projects');
+    const support = document.getElementById('support');
+    const sidebar = document.querySelector('.layout__side');
     const sectionLinks = Array.from(document.querySelectorAll('[data-section-link]'));
     let activeSection = '';
 
-    const updateActiveSection = () => {
-        if (!trackedSections.length || !sectionLinks.length) return;
+    function getActiveSection() {
+        if (!projects || !support || !sidebar) return '';
 
-        const marker = window.scrollY + 150;
-        let nextSection = '';
+        const header = topbar?.offsetHeight ?? 0;
+        const marker = header + 48;
+        const supportRect = support.getBoundingClientRect();
+        const projectsRect = projects.getBoundingClientRect();
 
-        trackedSections.forEach((section) => {
-            const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-            if (sectionTop <= marker) {
-                nextSection = section.id;
+        // На широком экране оба блока видны одновременно. Приоритет у каталога,
+        // пока пользователь явно не перешёл к закреплённой поддержке.
+        if (getComputedStyle(sidebar).position === 'sticky') {
+            if (location.hash === '#support' && supportRect.top <= marker && supportRect.bottom > header) {
+                return 'support';
             }
-        });
-
-        if (window.scrollY < 80) {
-            nextSection = '';
+        } else {
+            // У короткой секции в конце страницы заголовок может не дойти до шапки.
+            const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+            if ((supportRect.top <= marker || atEnd) && supportRect.bottom > header) {
+                return 'support';
+            }
         }
 
+        return projectsRect.top <= marker && projectsRect.bottom > header ? 'projects' : '';
+    }
+
+    const updateActiveSection = () => {
+        const nextSection = getActiveSection();
         if (nextSection === activeSection) return;
         activeSection = nextSection;
 
         sectionLinks.forEach((link) => {
             if (link.dataset.sectionLink === activeSection) {
-                link.setAttribute('aria-current', 'page');
+                link.setAttribute('aria-current', 'location');
             } else {
                 link.removeAttribute('aria-current');
             }
@@ -118,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateActiveSection();
     window.addEventListener('scroll', updateActiveSection, { passive: true });
     window.addEventListener('resize', updateActiveSection);
+    window.addEventListener('hashchange', updateActiveSection);
 
     const year = document.getElementById('current-year');
     if (year) {
